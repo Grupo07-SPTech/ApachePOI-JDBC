@@ -2,12 +2,13 @@ package com.growthmap.modelo;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Agregacao {
 
     private int ano;
-    private List<Acumulador> municipios = new ArrayList<>();
-    private List<Acumulador> estados = new ArrayList<>();
+    private List<SomaDasNotasMunicipio> municipios = new ArrayList<>();
+    private List<SomaDasNotasEstado> estados = new ArrayList<>();
     private int totalParticipantes = 0;
 
     public Agregacao(int ano) {
@@ -24,11 +25,11 @@ public class Agregacao {
         totalParticipantes++;
     }
 
-    public List<Acumulador> getMunicipios() {
+    public List<SomaDasNotasMunicipio> getMunicipios() {
         return municipios;
     }
 
-    public List<Acumulador> getEstados() {
+    public List<SomaDasNotasEstado> getEstados() {
         return estados;
     }
 
@@ -36,25 +37,25 @@ public class Agregacao {
         return totalParticipantes;
     }
 
-    private Acumulador buscarOuCriarMunicipio(int coMunicipio, String nome, String uf) {
-        for (Acumulador municipio : municipios) {
-            if (municipio.getCodigo() == coMunicipio) {
+    private SomaDasNotasMunicipio buscarOuCriarMunicipio(int coMunicipio, String nome, String uf) {
+        for (SomaDasNotasMunicipio municipio : municipios) {
+            if (Objects.equals(municipio.getCodigo(), coMunicipio)) {
                 return municipio;
             }
         }
 
-        Acumulador novo = new Acumulador(coMunicipio, nome, uf);
+        SomaDasNotasMunicipio novo = new SomaDasNotasMunicipio(coMunicipio, nome, uf);
         municipios.add(novo);
         return novo;
     }
 
-    private Acumulador buscarOuCriarEstado(String uf) {
-        for (Acumulador estado : estados) {
-            if (estado.getUf().equals(uf)) {
+    private SomaDasNotasEstado buscarOuCriarEstado(String uf) {
+        for (SomaDasNotasEstado estado : estados) {
+            if (Objects.equals(estado.getUf(), uf)) {
                 return estado;
             }
         }
-        Acumulador novo = new Acumulador(0, "", uf);
+        SomaDasNotasEstado novo = new SomaDasNotasEstado(uf);
         estados.add(novo);
         return novo;
     }

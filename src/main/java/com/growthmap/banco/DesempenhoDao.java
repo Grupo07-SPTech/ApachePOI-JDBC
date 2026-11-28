@@ -1,7 +1,7 @@
 package com.growthmap.banco;
 
-import com.growthmap.modelo.Acumulador;
-
+import com.growthmap.modelo.SomaDasNotasEstado;
+import com.growthmap.modelo.SomaDasNotasMunicipio;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.List;
@@ -54,18 +54,18 @@ public class DesempenhoDao {
         return template.queryForList(sqlCodigosMunicipios, Integer.class);
     }
 
-    public void inserirMunicipios(List<Acumulador> municipios) {
+    public void inserirMunicipios(List<SomaDasNotasMunicipio> municipios) {
         if (municipios.isEmpty()) {
             return;
         }
-        for (Acumulador municipio : municipios) {
+        for (SomaDasNotasMunicipio municipio : municipios) {
             template.update(sqlInserirMunicipio,
                     municipio.getCodigo(), municipio.getNome(), municipio.getUf());
         }
     }
 
-    public void inserirRegional(int ano, List<Acumulador> municipios) {
-        for (Acumulador municipio : municipios) {
+    public void inserirRegional(int ano, List<SomaDasNotasMunicipio> municipios) {
+        for (SomaDasNotasMunicipio municipio : municipios) {
             template.update(sqlInserirRegional,
                     municipio.getCodigo(), ano, municipio.getMediaCn(), municipio.getMediaCh(),
                     municipio.getMediaLc(), municipio.getMediaMt(), municipio.getMediaRedacao(),
@@ -73,8 +73,8 @@ public class DesempenhoDao {
         }
     }
 
-    public void inserirEstadual(int ano, List<Acumulador> estados) {
-        for (Acumulador estado : estados) {
+    public void inserirEstadual(int ano, List<SomaDasNotasEstado> estados) {
+        for (SomaDasNotasEstado estado : estados) {
             template.update(sqlInserirEstadual,
                     estado.getUf(), ano, estado.getMediaCn(), estado.getMediaCh(),
                     estado.getMediaLc(), estado.getMediaMt(), estado.getMediaRedacao(),

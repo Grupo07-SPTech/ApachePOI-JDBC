@@ -2,14 +2,15 @@ package com.growthmap.processamento;
 
 import com.growthmap.banco.DesempenhoDao;
 import com.growthmap.leitura.LeitorEnem;
-import com.growthmap.modelo.Acumulador;
 import com.growthmap.modelo.Agregacao;
 import com.growthmap.logs.LogSistema;
-
+import com.growthmap.modelo.SomaDasNotasMunicipio;
 import org.springframework.jdbc.core.JdbcTemplate;
+
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ProcessamentoEnem {
     private final JdbcTemplate banco;
@@ -41,7 +42,7 @@ public class ProcessamentoEnem {
             }
         }
 
-        List<Acumulador> municipiosNovos = buscarMunicipiosNovos(dao, agregacoes);
+        List<SomaDasNotasMunicipio> municipiosNovos = buscarMunicipiosNovos(dao, agregacoes);
         dao.inserirMunicipios(municipiosNovos);
         log.registrar(idUsuario, "MUNICIPIOS_INSERIDOS: " + municipiosNovos.size());
 
@@ -57,15 +58,15 @@ public class ProcessamentoEnem {
         log.registrar(idUsuario, "PROCESSAMENTO_CONCLUIDO");
     }
 
-    private List<Acumulador> buscarMunicipiosNovos(DesempenhoDao dao, List<Agregacao> agregacoes) {
+    private List<SomaDasNotasMunicipio> buscarMunicipiosNovos(DesempenhoDao dao, List<Agregacao> agregacoes) {
         List<Integer> codigosBanco = dao.buscarCodigosCadastrados();
-        List<Acumulador> municipiosNovos = new ArrayList<>();
+        List<SomaDasNotasMunicipio> municipiosNovos = new ArrayList<>();
 
         for (Agregacao agregacao : agregacoes) {
-            for (Acumulador municipio : agregacao.getMunicipios()) {
+            for (SomaDasNotasMunicipio municipio : agregacao.getMunicipios()) {
                 boolean jaAdicionado = false;
-                for (Acumulador municipioAdicionado : municipiosNovos) {
-                    if (municipioAdicionado.getCodigo() == municipio.getCodigo()) {
+                for (SomaDasNotasMunicipio municipioAdicionado : municipiosNovos) {
+                    if (Objects.equals(municipioAdicionado.getCodigo(), municipio.getCodigo())) {
                         jaAdicionado = true;
                         break;
                     }
