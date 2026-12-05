@@ -23,7 +23,7 @@ public class Main {
 
     public static void main(String[] args) {
         String bucketName = "dadosexcelgrowthmap-365333651479-us-east-1-an";
-        String[] arquivos = {"RESULTADOS_2025.xlsx", "RESULTADOS_2024.xlsx"};
+        String[] arquivos = {"RESULTADOS_2025.xlsx", "RESULTADOS_2024.xlsx", "RESULTADOS_2023.xlsx", "RESULTADOS_2022.xlsx", "RESULTADOS_2021.xlsx"};
         Path diretorioArquivos = Paths.get("/app/arquivos");
 
         try {
