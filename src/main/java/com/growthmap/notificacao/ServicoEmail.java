@@ -6,8 +6,9 @@ import java.util.Properties;
 
 public class ServicoEmail {
 
-    private final String remetente = "growthmap2026@gmail.com";
-    private final String senhaApp = "tpnh lrob ucgf tnta";
+    // variaveis vindo do .env
+    private final String remetente = System.getenv("EMAIL_REMETENTE");
+    private final String senhaApp = System.getenv("EMAIL_SENHA");
 
     public void enviarNotificacaoSucesso(String destinatario, String nomeArquivo) {
         Properties props = new Properties();
