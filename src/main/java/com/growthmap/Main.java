@@ -3,13 +3,16 @@ package com.growthmap;
 import com.growthmap.conexao.Conexao;
 import com.growthmap.autenticacao.Autenticacao;
 import com.growthmap.logs.LogSistema;
+import com.growthmap.notificacao.ServicoEmail;
 import com.growthmap.processamento.ProcessamentoEnem;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.core.sync.ResponseTransformer;
-
 import org.springframework.jdbc.core.JdbcTemplate;
+
+
+
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,7 +23,7 @@ public class Main {
 
     public static void main(String[] args) {
         String bucketName = "dadosexcelgrowthmap-365333651479-us-east-1-an";
-        String[] arquivos = {"RESULTADOS_2025.xlsx", "RESULTADOS_2024.xlsx"};
+        String[] arquivos = {"RESULTADOS_2025.xlsx", "RESULTADOS_2024.xlsx", "RESULTADOS_2023.xlsx", "RESULTADOS_2022.xlsx", "RESULTADOS_2021.xlsx"};
         Path diretorioArquivos = Paths.get("/app/arquivos");
 
         try {
@@ -70,14 +73,18 @@ public class Main {
                 log.registrar(idUsuario, "LOGIN_REALIZADO");
 
                 ProcessamentoEnem processamento = new ProcessamentoEnem(banco, log);
+                ServicoEmail servicoEmail = new ServicoEmail();
+
                 for (String arquivo : arquivos) {
                     Path caminhoArquivo = diretorioArquivos.resolve(arquivo);
                     processamento.processar(idUsuario, caminhoArquivo.toString());
+                    servicoEmail.enviarNotificacaoSucesso(email, arquivo);
                 }
             }
         } catch (Exception e) {
             System.out.println("Erro: " + e.getMessage());
-            e.printStackTrace();
         }
+
+
     }
 }

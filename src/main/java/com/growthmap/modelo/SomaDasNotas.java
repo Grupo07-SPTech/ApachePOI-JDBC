@@ -1,9 +1,7 @@
 package com.growthmap.modelo;
 
-public class Acumulador {
+public abstract class SomaDasNotas {
 
-    private int codigo;
-    private String nome;
     private String uf;
 
     private double somaCn;
@@ -13,11 +11,11 @@ public class Acumulador {
     private double somaRedacao;
     private int quantidade;
 
-    public Acumulador(int codigo, String nome, String uf) {
-        this.codigo = codigo;
-        this.nome = nome;
+    public SomaDasNotas(String uf) {
         this.uf = uf;
     }
+
+
 
     public void adicionar(double cn, double ch, double lc, double mt, double redacao) {
         somaCn += cn;
@@ -26,14 +24,6 @@ public class Acumulador {
         somaMt += mt;
         somaRedacao += redacao;
         quantidade++;
-    }
-
-    public int getCodigo() {
-        return codigo;
-    }
-
-    public String getNome() {
-        return nome;
     }
 
     public String getUf() {
@@ -65,6 +55,13 @@ public class Acumulador {
     }
 
     private Double media(double soma) {
+        if (quantidade == 0){
+            return 0.0;
+        }
         return Math.round(soma / quantidade * 100.0) / 100.0;
     }
+
+    public abstract Integer getCodigo();
+
+    public abstract String getNome();
 }
